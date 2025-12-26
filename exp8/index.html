@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CRUD Form</title>
+</head>
+<body>
+<h2>Add Personal Info</h2>
+<form action="/submit" method="POST">
+Name: <input type="text" name="name" required><br><br>
+Email: <input type="email" name="email" required><br><br>
+Phone: <input type="text" name="phone" required><br><br>
+<input type="submit" value="Add">
+</form>
+<h2>Update Personal Info</h2>
+<form action="/update" method="POST">
+Email (to update): <input type="email" name="email" required><br><br>
+New Name: <input type="text" name="name"><br><br>
+New Phone: <input type="text" name="phone"><br><br>
+<input type="submit" value="Update">
+</form>
+<h2>Delete Personal Info</h2>
+<form action="/delete" method="POST">
+Email (to delete): <input type="email" name="email" required><br><br>
+<input type="submit" value="Delete">c
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CGPA Calculator</title>
+</head>
+<body>
+  <h2>CGPA Calculator</h2>
+
+  <label>Enter number of subjects:
+    <input type="number" id="numSubjects" min="1" value="1">
+  </label>
+  <button onclick="createInputs()">Enter Grade Points</button>
+
+  <div id="inputs"></div><br>
+
+  <button onclick="calculateCGPA()">Calculate CGPA</button>
+  <p id="result"></p>
+
+  <script>
+    function createInputs() {
+      const num = +document.getElementById('numSubjects').value;
+      const container = document.getElementById('inputs');
+      container.innerHTML = '';
+
+      for (let i = 1; i <= num; i++) {
+        container.innerHTML += `
+          <div>
+            <strong>Subject ${i}</strong>
+            Credit: <input type="number" id="credit${i}" min="1">
+            Total Credit Points: <input type="number" id="total${i}" min="1">
+            Credit Points Obtained: <input type="number" id="obtained${i}" min="0"><br>
+          </div>
+        `;
+      }
+    }
+
+    function calculateCGPA() {
+      const num = +document.getElementById('numSubjects').value;
+      let totalCredits = 0, totalWeightedPoints = 0;
+
+      for (let i = 1; i <= num; i++) {
+        const credit = +document.getElementById(`credit${i}`).value;
+        const total = +document.getElementById(`total${i}`).value;
+        const obtained = +document.getElementById(`obtained${i}`).value;
+
+        if (!credit || !total || !obtained || obtained > total) {
+          alert(`Enter valid details for Subject ${i}`);
+          return;
+        }
+
+        
+        totalCredits += credit;
+        totalWeightedPoints +=obtained;
+      }
+
+      const cgpa = (totalWeightedPoints / totalCredits).toFixed(2);
+      document.getElementById('result').innerHTML= `Your CGPA is: ${cgpa}`;
+    }
+  </script>
+</body>
+</html>
